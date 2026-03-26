@@ -1,0 +1,111 @@
+claim_observability/
+│
+├── README.md
+├── .gitignore
+├── pyproject.toml
+├── Makefile
+├── .env.example
+│
+├── configs/
+│   ├── model_config.yaml
+│   ├── data_config.yaml
+│   ├── logging_config.yaml
+│   └── monitoring_config.yaml
+│
+├── src/
+│   ├── __init__.py
+│   │
+│   ├── data/
+│   │   ├── __init__.py
+│   │   ├── ingest.py
+│   │   ├── validate.py
+│   │   └── sample_data.py
+│   │
+│   ├── features/
+│   │   ├── __init__.py
+│   │   ├── build_features.py
+│   │   ├── feature_registry.py
+│   │   └── encoders.py
+│   │
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── train.py
+│   │   ├── predict.py
+│   │   ├── hyperparameter_tuning.py
+│   │   └── model_registry.py
+│   │
+│   ├── evaluation/
+│   │   ├── __init__.py
+│   │   ├── metrics.py
+│   │   ├── cap_curve.py
+│   │   ├── bias_audit.py
+│   │   └── model_monitoring.py
+│   │
+│   ├── pipelines/
+│   │   ├── __init__.py
+│   │   ├── training_pipeline.py
+│   │   ├── scoring_pipeline.py
+│   │   └── retraining_pipeline.py
+│   │
+│   ├── api/
+│   │   ├── __init__.py
+│   │   ├── app.py
+│   │   ├── schemas.py
+│   │   └── middleware.py
+│   │
+│   └── utils/
+│       ├── __init__.py
+│       ├── logger.py
+│       ├── config_loader.py
+│       └── io_helpers.py
+│
+├── notebooks/
+│   ├── 01_eda_claims_analysis.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_model_comparison.ipynb
+│   ├── 04_cap_curve_analysis.ipynb
+│   └── 05_threshold_tuning.ipynb
+│
+├── tests/
+│   ├── conftest.py
+│   ├── unit/
+│   │   ├── test_build_features.py
+│   │   ├── test_metrics.py
+│   │   ├── test_cap_curve.py
+│   │   └── test_schemas.py
+│   └── integration/
+│       ├── test_training_pipeline.py
+│       └── test_api.py
+│
+├── scripts/
+│   ├── run_training.py
+│   ├── run_scoring.py
+│   ├── run_monitoring.py
+│   └── seed_sample_data.py
+│
+├── artifacts/                  # git-ignored, generated at runtime
+│   ├── models/
+│   ├── reports/
+│   └── plots/
+│
+├── infrastructure/
+│   ├── docker/
+│   │   ├── Dockerfile.train
+│   │   └── Dockerfile.serve
+│   ├── k8s/
+│   │   ├── deployment.yaml
+│   │   └── cronjob.yaml
+│   └── terraform/
+│       └── main.tf
+│
+├── .github/
+│   └── workflows/
+│       ├── ci.yaml
+│       ├── cd_train.yaml
+│       └── cd_deploy.yaml
+│
+└── docs/
+    ├── architecture.md
+    ├── model_card.md
+    ├── runbook.md
+    └── api_reference.md
